@@ -1,0 +1,26 @@
+# Quick script to clean out non validated records from arbimon file
+# 15 Sep 2023
+#
+# Will Brooks
+#######################################
+
+# Loop through cleaning files in a folder
+
+for file in *.csv; do
+
+echo "Processing file: $file"
+
+awk '!/(not validated)/' $file &> clean.$file
+
+done
+
+# Loop through renaming files from 2023 data to match current style
+
+for f in *.clean.csv; do
+    base="${f%.clean.csv}"                                # remove suffix
+    leader="${base%%-*}"                                  # part before first '-'
+    num="${base#${leader}-}"                              # remove leader
+    numpart="${num%%-*}"                                  # first number part
+    rest="${num#${numpart}-}"                             # rest after number
+    mv "$f" "clean.${leader}-${rest}-${numpart}.csv"
+done

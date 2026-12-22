@@ -1,0 +1,26 @@
+# Quick script to copy birdnet detections in need of checking
+# 2 Dec 2025
+#
+# Will Brooks
+#######################################
+
+input="Birdnet_error_check.tsv"
+dest="Error_check"
+
+mkdir -p "$dest"
+
+while IFS= read -r filepath; do
+
+ # Extract the folder name containing the ID (e.g. "yevbul1")
+    id=$(basename "$(dirname "$(dirname "$filepath")")")
+
+    # Extract the original filename
+    filename=$(basename "$filepath")
+
+    # Construct new name: id_filename
+    newname="${id}_${filename}.wav"
+
+    # Copy with new name
+    cp $filepath $dest/$newname
+
+done < "$input"
